@@ -45,488 +45,579 @@ textarea{min-height:120px;resize:vertical}
 .calc-grid button.equal{background:#2457d6;color:white}
 .calc-grid button.clear{background:#ffe6e6;color:#b52c2c}
 footer{text-align:center;color:#98a1b2;font-size:12px;padding:20px}
-a{color:#2457d6}
 @media(min-width:650px){.tool-list{grid-template-columns:1fr 1fr}.home-grid{gap:18px}.category{padding:27px}}
 </style>
 </head>
 
 <body>
 <header>
-  <h1>NEXORA TOOLS</h1>
-  <p>Simple. Useful. Free.</p>
+<h1>NEXORA TOOLS</h1>
+<p>Simple. Useful. Free.</p>
 </header>
 
 <main>
-  <section id="home">
-    <h2>Choose a category</h2>
-    <div class="home-grid">
-      <button class="category" onclick="showCategory('pdf')">
-        <div class="emoji">📄</div><h3>PDF Tools</h3><p>Convert and create PDF files</p>
-      </button>
-      <button class="category" onclick="showCategory('image')">
-        <div class="emoji">🖼️</div><h3>Image Tools</h3><p>Convert and edit images</p>
-      </button>
-      <button class="category" onclick="showCategory('calc')">
-        <div class="emoji">🧮</div><h3>Calculators</h3><p>Calculate and convert units</p>
-      </button>
-      <button class="category" onclick="showCategory('text')">
-        <div class="emoji">✍️</div><h3>Text Tools</h3><p>Count and transform text</p>
-      </button>
-    </div>
-  </section>
+<section id="home">
+<h2>Choose a tool</h2>
+<div class="home-grid">
+<button class="category" onclick="showCategory('pdf')">
+<div class="emoji">📄</div><h3>PDF Tools</h3><p>Convert and create PDF files</p>
+</button>
+<button class="category" onclick="showCategory('image')">
+<div class="emoji">🖼️</div><h3>Image Tools</h3><p>Convert and edit images</p>
+</button>
+<button class="category" onclick="showCategory('calc')">
+<div class="emoji">🧮</div><h3>Calculators</h3><p>Calculate and convert units</p>
+</button>
+<button class="category" onclick="showCategory('text')">
+<div class="emoji">✍️</div><h3>Text Tools</h3><p>Count and transform text</p>
+</button>
+</div>
+</section>
 
-  <section id="categoryPage" class="hidden">
-    <button class="back" onclick="goHome()">← Home</button>
-    <h2 id="categoryTitle"></h2>
-    <div id="toolList" class="tool-list"></div>
-  </section>
+<section id="categoryPage" class="hidden">
+<button class="back" onclick="goHome()">← Home</button>
+<h2 id="categoryTitle"></h2>
+<div id="toolList" class="tool-list"></div>
+</section>
 
-  <section id="toolPage" class="hidden">
-    <button class="back" onclick="backToCategory()">← Back to tools</button>
-    <div id="toolContent"></div>
-  </section>
+<section id="toolPage" class="hidden">
+<button class="back" onclick="backToCategory()">← Back to tools</button>
+<div id="toolContent"></div>
+</section>
 </main>
 
 <footer>© 2026 NEXORA TOOLS · Free browser-based tools</footer>
 
 <script>
 if(window.pdfjsLib){
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
-const categories = {
-  pdf:{
-    title:"PDF Tools",
-    tools:[
-      ["Text to PDF","textpdf"],
-      ["Image to PDF","imagepdf"],
-      ["PDF to PNG","pdfpng"]
-    ]
-  },
-  image:{
-    title:"Image Tools",
-    tools:[
-      ["Image to JPG","tojpg"],
-      ["Image to PNG","topng"],
-      ["Image Compressor","compress"],
-      ["Image Resizer","resize"],
-      ["Image Cropper","crop"]
-    ]
-  },
-  calc:{
-    title:"Calculators",
-    tools:[
-      ["Basic Calculator","basic"],
-      ["Percentage Calculator","percentage"],
-      ["Discount Calculator","discount"],
-      ["Unit Converter","units"]
-    ]
-  },
-  text:{
-    title:"Text Tools",
-    tools:[
-      ["Word Counter","words"],
-      ["Case Converter","case"],
-      ["Character Counter","characters"],
-      ["Remove Extra Spaces","spaces"],
-      ["Text Reverser","reverse"]
-    ]
-  }
+const categories={
+pdf:{title:"PDF Tools",tools:[
+["Text to PDF","textpdf"],
+["Image to PDF","imagepdf"],
+["PDF to PNG","pdfpng"]
+]},
+image:{title:"Image Tools",tools:[
+["Image to JPG","tojpg"],
+["Image to PNG","topng"],
+["Image Compressor","compress"],
+["Image Resizer","resize"],
+["Image Cropper","crop"]
+]},
+calc:{title:"Calculators",tools:[
+["Basic Calculator","basic"],
+["Percentage Calculator","percentage"],
+["Discount Calculator","discount"],
+["Unit Converter","units"]
+]},
+text:{title:"Text Tools",tools:[
+["Word Counter","words"],
+["Case Converter","case"],
+["Character Counter","characters"],
+["Remove Extra Spaces","spaces"],
+["Text Reverser","reverse"]
+]}
 };
 
 let currentCategory="";
 
 function showCategory(key){
-  currentCategory=key;
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("toolPage").classList.add("hidden");
-  document.getElementById("categoryPage").classList.remove("hidden");
-  document.getElementById("categoryTitle").textContent=categories[key].title;
+currentCategory=key;
+document.getElementById("home").classList.add("hidden");
+document.getElementById("toolPage").classList.add("hidden");
+document.getElementById("categoryPage").classList.remove("hidden");
+document.getElementById("categoryTitle").textContent=categories[key].title;
 
-  const list=document.getElementById("toolList");
-  list.innerHTML="";
-  categories[key].tools.forEach(([name,id])=>{
-    const button=document.createElement("button");
-    button.className="tool-button";
-    button.textContent=name;
-    const arrow=document.createElement("span");
-    arrow.textContent="→";
-    button.appendChild(arrow);
-    button.onclick=()=>openTool(id,name);
-    list.appendChild(button);
-  });
+const list=document.getElementById("toolList");
+list.innerHTML="";
+
+categories[key].tools.forEach(([name,id])=>{
+const button=document.createElement("button");
+button.className="tool-button";
+button.textContent=name;
+const arrow=document.createElement("span");
+arrow.textContent="→";
+button.appendChild(arrow);
+button.onclick=()=>openTool(id,name);
+list.appendChild(button);
+});
 }
 
 function goHome(){
-  document.getElementById("home").classList.remove("hidden");
-  document.getElementById("categoryPage").classList.add("hidden");
-  document.getElementById("toolPage").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("categoryPage").classList.add("hidden");
+document.getElementById("toolPage").classList.add("hidden");
 }
 
 function backToCategory(){
-  document.getElementById("toolPage").classList.add("hidden");
-  document.getElementById("categoryPage").classList.remove("hidden");
+document.getElementById("toolPage").classList.add("hidden");
+document.getElementById("categoryPage").classList.remove("hidden");
 }
 
 function openTool(id,name){
-  document.getElementById("categoryPage").classList.add("hidden");
-  document.getElementById("toolPage").classList.remove("hidden");
-  const area=document.getElementById("toolContent");
-  area.innerHTML="";
-  const panel=document.createElement("div");
-  panel.className="panel";
-  const heading=document.createElement("h3");
-  heading.textContent=name;
-  panel.appendChild(heading);
-  area.appendChild(panel);
+document.getElementById("categoryPage").classList.add("hidden");
+document.getElementById("toolPage").classList.remove("hidden");
 
-  const builders={
-    textpdf:buildTextPDF,
-    imagepdf:buildImagePDF,
-    pdfpng:buildPDFPNG,
-    tojpg:()=>buildImageConvert("jpeg"),
-    topng:()=>buildImageConvert("png"),
-    compress:buildCompress,
-    resize:buildResize,
-    crop:buildCrop,
-    basic:buildBasic,
-    percentage:buildPercentage,
-    discount:buildDiscount,
-    units:buildUnits,
-    words:buildWords,
-    case:buildCase,
-    characters:buildCharacters,
-    spaces:buildSpaces,
-    reverse:buildReverse
-  };
-  builders[id](panel);
+const area=document.getElementById("toolContent");
+area.innerHTML="";
+const panel=el("div",{class:"panel"},area);
+el("h3",{text:name},panel);
+
+const builders={
+textpdf:buildTextPDF,
+imagepdf:buildImagePDF,
+pdfpng:buildPDFPNG,
+tojpg:()=>buildImageConvert("jpeg"),
+topng:()=>buildImageConvert("png"),
+compress:buildCompress,
+resize:buildResize,
+crop:buildCrop,
+basic:buildBasic,
+percentage:buildPercentage,
+discount:buildDiscount,
+units:buildUnits,
+words:buildWords,
+case:buildCase,
+characters:buildCharacters,
+spaces:buildSpaces,
+reverse:buildReverse
+};
+
+if(builders[id])builders[id](panel);
+else el("p",{text:"Tool unavailable."},panel);
 }
 
 function el(tag,attrs={},parent){
-  const node=document.createElement(tag);
-  Object.entries(attrs).forEach(([key,value])=>{
-    if(key==="text")node.textContent=value;
-    else if(key==="html")node.innerHTML=value;
-    else if(key==="class")node.className=value;
-    else node.setAttribute(key,value);
-  });
-  if(parent)parent.appendChild(node);
-  return node;
+const node=document.createElement(tag);
+Object.entries(attrs).forEach(([key,value])=>{
+if(key==="text")node.textContent=value;
+else if(key==="html")node.innerHTML=value;
+else if(key==="class")node.className=value;
+else node.setAttribute(key,value);
+});
+if(parent)parent.appendChild(node);
+return node;
 }
 
 function field(parent,label,type="text",placeholder=""){
-  el("label",{text:label},parent);
-  return el("input",{type,placeholder},parent);
+el("label",{text:label},parent);
+return el("input",{type,placeholder},parent);
 }
 
 function area(parent,label,placeholder="Enter your text here..."){
-  el("label",{text:label},parent);
-  return el("textarea",{placeholder},parent);
+el("label",{text:label},parent);
+return el("textarea",{placeholder},parent);
 }
 
 function action(parent,label,callback,secondary=false){
-  const b=el("button",{class:"action"+(secondary?" secondary":"),text:label},parent);
-  b.type="button";
-  b.onclick=callback;
-  return b;
+const b=el("button",{
+class:"action"+(secondary?" secondary":""),
+text:label
+},parent);
+b.type="button";
+b.onclick=callback;
+return b;
 }
 
 function message(parent,text){
-  const box=el("div",{class:"result",text},parent);
-  return box;
+return el("div",{class:"result",text},parent);
 }
 
 function downloadBlob(blob,name){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download=name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
+if(!blob)return alert("Could not create the file.");
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=name;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
 function readFile(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=reject;
+reader.readAsDataURL(file);
+});
 }
 
 function loadImage(src){
-  return new Promise((resolve,reject)=>{
-    const img=new Image();
-    img.onload=()=>resolve(img);
-    img.onerror=reject;
-    img.src=src;
-  });
+return new Promise((resolve,reject)=>{
+const img=new Image();
+img.onload=()=>resolve(img);
+img.onerror=reject;
+img.src=src;
+});
 }
 
 function canvasBlob(canvas,type="image/png",quality=.85){
-  return new Promise(resolve=>canvas.toBlob(resolve,type,quality));
+return new Promise(resolve=>canvas.toBlob(resolve,type,quality));
 }
 
+/* PDF TOOLS */
+
 function buildTextPDF(p){
-  const input=area(p,"Text to convert");
-  action(p,"Create PDF",()=>{
-    if(!input.value.trim())return alert("Please enter some text.");
-    if(!window.jspdf)return alert("PDF library could not load. Check your internet connection.");
-    const {jsPDF}=window.jspdf;
-    const doc=new jsPDF();
-    const lines=doc.splitTextToSize(input.value,180);
-    let y=15;
-    lines.forEach(line=>{
-      if(y>280){doc.addPage();y=15;}
-      doc.text(line,15,y);y+=7;
-    });
-    doc.save("nexora-text.pdf");
-  });
-  el("p",{class:"muted",text:"Your text is converted into a downloadable PDF file."},p);
+const input=area(p,"Text to convert");
+action(p,"Create PDF",()=>{
+if(!input.value.trim())return alert("Please enter some text.");
+if(!window.jspdf)return alert("PDF library could not load.");
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF();
+const lines=doc.splitTextToSize(input.value,180);
+let y=15;
+lines.forEach(line=>{
+if(y>280){doc.addPage();y=15;}
+doc.text(line,15,y);
+y+=7;
+});
+doc.save("nexora-text.pdf");
+});
+el("p",{class:"muted",text:"Convert your text into a downloadable PDF."},p);
 }
 
 function buildImagePDF(p){
-  const input=field(p,"Choose image","file");
-  input.accept="image/*";
-  action(p,"Create PDF",async()=>{
-    if(!input.files[0])return alert("Choose an image first.");
-    try{
-      const src=await readFile(input.files[0]);
-      const img=await loadImage(src);
-      const {jsPDF}=window.jspdf;
-      const doc=new jsPDF({
-        orientation:img.width>img.height?"landscape":"portrait",
-        unit:"px",
-        format:[img.width,img.height]
-      });
-      doc.addImage(src,"JPEG",0,0,img.width,img.height);
-      doc.save("nexora-image.pdf");
-    }catch(e){alert("Could not create PDF. Please try another image.");}
-  });
+const input=field(p,"Choose image","file");
+input.accept="image/*";
+action(p,"Create PDF",async()=>{
+if(!input.files[0])return alert("Choose an image first.");
+try{
+const src=await readFile(input.files[0]);
+const img=await loadImage(src);
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF({
+orientation:img.width>img.height?"landscape":"portrait",
+unit:"px",
+format:[img.width,img.height]
+});
+doc.addImage(src,"JPEG",0,0,img.width,img.height);
+doc.save("nexora-image.pdf");
+}catch(e){alert("Could not create PDF. Try another image.");}
+});
 }
 
 function buildPDFPNG(p){
-  const input=field(p,"Choose PDF","file");
-  input.accept="application/pdf";
-  action(p,"Convert PDF to PNG",async()=>{
-    if(!input.files[0])return alert("Choose a PDF first.");
-    if(!window.pdfjsLib)return alert("PDF library could not load.");
-    try{
-      const data=new Uint8Array(await input.files[0].arrayBuffer());
-      const pdf=await pdfjsLib.getDocument({data}).promise;
-      for(let i=1;i<=pdf.numPages;i++){
-        const page=await pdf.getPage(i);
-        const viewport=page.getViewport({scale:1.5});
-        const canvas=document.createElement("canvas");
-        canvas.width=viewport.width;canvas.height=viewport.height;
-        await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
-        const blob=await canvasBlob(canvas,"image/png");
-        downloadBlob(blob,"nexora-page-"+i+".png");
-      }
-      alert("Conversion complete. Each PDF page was saved as a PNG.");
-    }catch(e){alert("Unable to read this PDF.");}
-  });
-  el("p",{class:"muted",text:"Each page of the PDF is saved as a separate PNG image."},p);
+const input=field(p,"Choose PDF","file");
+input.accept="application/pdf";
+action(p,"Convert PDF to PNG",async()=>{
+if(!input.files[0])return alert("Choose a PDF first.");
+if(!window.pdfjsLib)return alert("PDF library could not load.");
+try{
+const data=new Uint8Array(await input.files[0].arrayBuffer());
+const pdf=await pdfjsLib.getDocument({data}).promise;
+for(let i=1;i<=pdf.numPages;i++){
+const page=await pdf.getPage(i);
+const viewport=page.getViewport({scale:1.5});
+const canvas=document.createElement("canvas");
+canvas.width=viewport.width;
+canvas.height=viewport.height;
+await page.render({
+canvasContext:canvas.getContext("2d"),
+viewport
+}).promise;
+downloadBlob(await canvasBlob(canvas,"image/png"),"nexora-page-"+i+".png");
+}
+alert("PDF conversion complete.");
+}catch(e){alert("Unable to read this PDF.");}
+});
+el("p",{class:"muted",text:"Each PDF page is saved as a separate PNG image."},p);
 }
 
+/* IMAGE TOOLS */
+
 function buildImageConvert(p,type){
-  const input=field(p,"Choose image","file");
-  input.accept="image/*";
-  action(p,"Convert image",async()=>{
-    if(!input.files[0])return alert("Choose an image first.");
-    try{
-      const img=await loadImage(await readFile(input.files[0]));
-      const canvas=document.createElement("canvas");
-      canvas.width=img.width;canvas.height=img.height;
-      canvas.getContext("2d").drawImage(img,0,0);
-      const blob=await canvasBlob(canvas,type==="jpeg"?"image/jpeg":"image/png",.92);
-      downloadBlob(blob,type==="jpeg"?"nexora-image.jpg":"nexora-image.png");
-    }catch(e){alert("Could not convert this image.");}
-  });
+const input=field(p,"Choose image","file");
+input.accept="image/*";
+action(p,"Convert image",async()=>{
+if(!input.files[0])return alert("Choose an image first.");
+try{
+const img=await loadImage(await readFile(input.files[0]));
+const canvas=document.createElement("canvas");
+canvas.width=img.width;
+canvas.height=img.height;
+canvas.getContext("2d").drawImage(img,0,0);
+const blob=await canvasBlob(canvas,type==="jpeg"?"image/jpeg":"image/png",.92);
+downloadBlob(blob,type==="jpeg"?"nexora-image.jpg":"nexora-image.png");
+}catch(e){alert("Could not convert this image.");}
+});
 }
 
 function buildCompress(p){
-  const input=field(p,"Choose image","file");input.accept="image/*";
-  const quality=field(p,"Quality (10–100)","number","70");quality.value=70;
-  action(p,"Compress image",async()=>{
-    if(!input.files[0])return alert("Choose an image first.");
-    const q=Math.max(.1,Math.min(1,(Number(quality.value)||70)/100));
-    try{
-      const img=await loadImage(await readFile(input.files[0]));
-      const canvas=document.createElement("canvas");
-      canvas.width=img.width;canvas.height=img.height;
-      canvas.getContext("2d").drawImage(img,0,0);
-      const blob=await canvasBlob(canvas,"image/jpeg",q);
-      downloadBlob(blob,"nexora-compressed.jpg");
-    }catch(e){alert("Could not compress this image.");}
-  });
-  el("p",{class:"muted",text:"Lower quality usually creates a smaller JPG file. PNG files are converted to JPG."},p);
+const input=field(p,"Choose image","file");
+input.accept="image/*";
+const quality=field(p,"Quality (10–100)","number","70");
+quality.value=70;
+action(p,"Compress image",async()=>{
+if(!input.files[0])return alert("Choose an image first.");
+const q=Math.max(.1,Math.min(1,(Number(quality.value)||70)/100));
+try{
+const img=await loadImage(await readFile(input.files[0]));
+const canvas=document.createElement("canvas");
+canvas.width=img.width;
+canvas.height=img.height;
+canvas.getContext("2d").drawImage(img,0,0);
+downloadBlob(await canvasBlob(canvas,"image/jpeg",q),"nexora-compressed.jpg");
+}catch(e){alert("Could not compress this image.");}
+});
+el("p",{class:"muted",text:"Lower quality usually creates a smaller JPG file."},p);
 }
 
 function buildResize(p){
-  const input=field(p,"Choose image","file");input.accept="image/*";
-  const width=field(p,"New width (pixels)","number","800");
-  const height=field(p,"New height (pixels)","number","600");
-  action(p,"Resize image",async()=>{
-    if(!input.files[0])return alert("Choose an image first.");
-    const w=Number(width.value),h=Number(height.value);
-    if(!w||!h||w<1||h<1||w>10000||h>10000)return alert("Enter valid dimensions (1–10000).");
-    try{
-      const img=await loadImage(await readFile(input.files[0]));
-      const canvas=document.createElement("canvas");
-      canvas.width=w;canvas.height=h;
-      canvas.getContext("2d").drawImage(img,0,0,w,h);
-      downloadBlob(await canvasBlob(canvas,"image/png"),"nexora-resized.png");
-    }catch(e){alert("Could not resize this image.");}
-  });
+const input=field(p,"Choose image","file");
+input.accept="image/*";
+const width=field(p,"New width (pixels)","number","800");
+const height=field(p,"New height (pixels)","number","600");
+action(p,"Resize image",async()=>{
+if(!input.files[0])return alert("Choose an image first.");
+const w=Number(width.value),h=Number(height.value);
+if(!w||!h||w<1||h<1||w>10000||h>10000)return alert("Enter valid dimensions.");
+try{
+const img=await loadImage(await readFile(input.files[0]));
+const canvas=document.createElement("canvas");
+canvas.width=w;
+canvas.height=h;
+canvas.getContext("2d").drawImage(img,0,0,w,h);
+downloadBlob(await canvasBlob(canvas,"image/png"),"nexora-resized.png");
+}catch(e){alert("Could not resize this image.");}
+});
 }
 
 function buildCrop(p){
-  const input=field(p,"Choose image","file");input.accept="image/*";
-  const x=field(p,"Start X (pixels)","number","0");
-  const y=field(p,"Start Y (pixels)","number","0");
-  const w=field(p,"Crop width (pixels)","number","300");
-  const h=field(p,"Crop height (pixels)","number","300");
-  action(p,"Crop image",async()=>{
-    if(!input.files[0])return alert("Choose an image first.");
-    try{
-      const img=await loadImage(await readFile(input.files[0]));
-      const sx=Number(x.value),sy=Number(y.value),sw=Number(w.value),sh=Number(h.value);
-      if(sx<0||sy<0||sw<=0||sh<=0||sx+sw>img.width||sy+sh>img.height)
-        return alert("Crop area must fit inside the image. Image size: "+img.width+" × "+img.height);
-      const canvas=document.createElement("canvas");
-      canvas.width=sw;canvas.height=sh;
-      canvas.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,sw,sh);
-      downloadBlob(await canvasBlob(canvas,"image/png"),"nexora-cropped.png");
-    }catch(e){alert("Could not crop this image.");}
-  });
-  el("p",{class:"muted",text:"Enter the crop area's starting X and Y positions and its width and height, in pixels."},p);
+const input=field(p,"Choose image","file");
+input.accept="image/*";
+const x=field(p,"Start X (pixels)","number","0");
+const y=field(p,"Start Y (pixels)","number","0");
+const w=field(p,"Crop width (pixels)","number","300");
+const h=field(p,"Crop height (pixels)","number","300");
+action(p,"Crop image",async()=>{
+if(!input.files[0])return alert("Choose an image first.");
+try{
+const img=await loadImage(await readFile(input.files[0]));
+const sx=Number(x.value),sy=Number(y.value);
+const sw=Number(w.value),sh=Number(h.value);
+if(sx<0||sy<0||sw<=0||sh<=0||sx+sw>img.width||sy+sh>img.height)
+return alert("Crop area must fit inside the image. Image size: "+img.width+" × "+img.height);
+const canvas=document.createElement("canvas");
+canvas.width=sw;
+canvas.height=sh;
+canvas.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,sw,sh);
+downloadBlob(await canvasBlob(canvas,"image/png"),"nexora-cropped.png");
+}catch(e){alert("Could not crop this image.");}
+});
+el("p",{class:"muted",text:"Enter the crop area's X and Y positions and its width and height in pixels."},p);
 }
 
 /* CALCULATORS */
 
 function buildBasic(p){
-  const calc=el("div",{class:"calc"},p);
-  const display=el("div",{class:"calc-display",text:"0"},calc);
-  const grid=el("div",{class:"calc-grid"},calc);
-  let current="0",stored=null,operator=null,reset=false;
+const calc=el("div",{class:"calc"},p);
+const display=el("div",{class:"calc-display",text:"0"},calc);
+const grid=el("div",{class:"calc-grid"},calc);
 
-  function update(){display.textContent=current;}
-  function calculate(){
-    if(stored===null||!operator)return;
-    const a=Number(stored),b=Number(current);
-    let result;
-    if(operator==="+")result=a+b;
-    if(operator==="−")result=a-b;
-    if(operator==="×")result=a*b;
-    if(operator==="÷")result=b===0?"Error":a/b;
-    current=String(Number.isFinite(result)?Number(result.toPrecision(12)):result);
-    stored=null;operator=null;reset=true;update();
-  }
-  const keys=[
-    ["AC","clear"],["⌫","clear"],["%","op"],["÷","op"],
-    ["7"],["8"],["9"],["×","op"],
-    ["4"],["5"],["6"],["−","op"],
-    ["1"],["2"],["3"],["+","op"],
-    ["0"],["."],["=","equal"]
-  ];
-  keys.forEach(([key,cls])=>{
-    const b=el("button",{text:key,class:cls||""},grid);
-    b.onclick=()=>{
-      if(key==="AC"){current="0";stored=null;operator=null;reset=false;}
-      else if(key==="⌫"){current=current.length>1?current.slice(0,-1):"0";}
-      else if(key==="%"){current=String(Number(current)/100);}
-      else if(["+","−","×","÷"].includes(key)){
-        if(stored!==null&&!reset)calculate();
-        stored=current;operator=key;reset=true;
-      }
-      else if(key==="="){calculate();}
-      else if(key==="."){
-        if(reset){current="0.";reset=false;}
-        else if(!current.includes("."))current+=".";
-      }
-      else{
-        if(reset||current==="0"){current=key;reset=false;}
-        else if(current.length<15)current+=key;
-      }
-      update();
-    };
-  });
+let current="0",stored=null,operator=null,reset=false;
+
+function update(){display.textContent=current;}
+
+function calculate(){
+if(stored===null||!operator)return;
+const a=Number(stored),b=Number(current);
+let result;
+if(operator==="+")result=a+b;
+if(operator==="−")result=a-b;
+if(operator==="×")result=a*b;
+if(operator==="÷")result=b===0?"Error":a/b;
+current=typeof result==="number"&&Number.isFinite(result)?
+String(Number(result.toPrecision(12))):"Error";
+stored=null;
+operator=null;
+reset=true;
+update();
+}
+
+const keys=[
+["AC","clear"],["⌫","clear"],["%","op"],["÷","op"],
+["7"],["8"],["9"],["×","op"],
+["4"],["5"],["6"],["−","op"],
+["1"],["2"],["3"],["+","op"],
+["0"],["."],["=","equal"]
+];
+
+keys.forEach(([key,cls])=>{
+const b=el("button",{text:key,class:cls||""},grid);
+b.onclick=()=>{
+if(key==="AC"){
+current="0";stored=null;operator=null;reset=false;
+}else if(key==="⌫"){
+current=current.length>1?current.slice(0,-1):"0";
+}else if(key==="%"){
+current=String(Number(current)/100);
+}else if(["+","−","×","÷"].includes(key)){
+if(stored!==null&&!reset)calculate();
+stored=current;
+operator=key;
+reset=true;
+}else if(key==="="){
+calculate();
+}else if(key==="."){
+if(reset){current="0.";reset=false;}
+else if(!current.includes("."))current+=".";
+}else{
+if(reset||current==="0"){current=key;reset=false;}
+else if(current.length<15)current+=key;
+}
+update();
+};
+});
 }
 
 function buildPercentage(p){
-  const a=field(p,"Percentage (%)","number","20");
-  const b=field(p,"Number","number","500");
-  const result=message(p,"Result will appear here.");
-  action(p,"Calculate",()=>{
-    if(a.value===""||b.value==="")return alert("Enter both values.");
-    result.textContent=(Number(a.value)/100*Number(b.value)).toString();
-  });
+const a=field(p,"Percentage (%)","number","20");
+const b=field(p,"Number","number","500");
+const result=message(p,"Result will appear here.");
+action(p,"Calculate",()=>{
+if(a.value===""||b.value==="")return alert("Enter both values.");
+result.textContent=(Number(a.value)/100*Number(b.value)).toString();
+});
 }
 
 function buildDiscount(p){
-  const price=field(p,"Original price","number","1000");
-  const discount=field(p,"Discount (%)","number","20");
-  const result=message(p,"Discounted price will appear here.");
-  action(p,"Calculate discount",()=>{
-    const a=Number(price.value),b=Number(discount.value);
-    if(price.value===""||discount.value===""||a<0||b<0||b>100)return alert("Enter a valid price and discount (0–100%).");
-    result.textContent="Discount amount: "+(a*b/100).toFixed(2)+"\nFinal price: "+(a-a*b/100).toFixed(2);
-  });
+const price=field(p,"Original price","number","1000");
+const discount=field(p,"Discount (%)","number","20");
+const result=message(p,"Discounted price will appear here.");
+action(p,"Calculate discount",()=>{
+const a=Number(price.value),b=Number(discount.value);
+if(price.value===""||discount.value===""||a<0||b<0||b>100)
+return alert("Enter a valid price and discount (0–100%).");
+result.textContent=
+"Discount amount: "+(a*b/100).toFixed(2)+
+"\nFinal price: "+(a-a*b/100).toFixed(2);
+});
 }
 
 function buildUnits(p){
-  const type=el("select",{},p);
-  [["length","Length"],["weight","Weight"],["temperature","Temperature"]].forEach(([v,t])=>el("option",{value:v,text:t},type));
-  const value=field(p,"Value","number","1");
-  const from=el("select",{},p),to=el("select",{},p);
-  const units={
-    length:["Meters","Kilometers","Centimeters","Millimeters","Miles","Feet","Inches"],
-    weight:["Kilograms","Grams","Milligrams","Pounds","Ounces"],
-    temperature:["Celsius","Fahrenheit","Kelvin"]
-  };
-  function fill(){
-    from.innerHTML="";to.innerHTML="";
-    units[type.value].forEach(u=>{el("option",{value:u,text:u},from);el("option",{value:u,text:u},to);});
-    if(to.options.length>1)to.selectedIndex=1;
-  }
-  type.onchange=fill;fill();
-  const result=message(p,"Converted value will appear here.");
-  action(p,"Convert",()=>{
-    if(value.value==="")return alert("Enter a value.");
-    const n=Number(value.value),a=from.value,b=to.value;
-    let answer=n;
-    if(type.value==="length"){
-      const factors={Meters:1,Kilometers:1000,Centimeters:.01,Millimeters:.001,Miles:1609.344,Feet:.3048,Inches:.0254};
-      answer=n*factors[a]/factors[b];
-    }else if(type.value==="weight"){
-      const factors={Kilograms:1,Grams:.001,Milligrams:.000001,Pounds:.45359237,Ounces:.028349523125};
-      answer=n*factors[a]/factors[b];
-    }else{
-      let c=n;
-      if(a==="Fahrenheit")c=(n-32)*5/9;
-      if(a==="Kelvin")c=n-273.15;
-      answer=b==="Celsius"?c:b==="Fahrenheit"?c*9/5+32:c+273.15;
-    }
-    result.textContent=Number(answer.toPrecision(10))+" "+b;
-  });
+const type=el("select",{},p);
+[["length","Length"],["weight","Weight"],["temperature","Temperature"]].forEach(([v,t])=>{
+el("option",{value:v,text:t},type);
+});
+const value=field(p,"Value","number","1");
+const from=el("select",{},p);
+const to=el("select",{},p);
+
+const units={
+length:["Meters","Kilometers","Centimeters","Millimeters","Miles","Feet","Inches"],
+weight:["Kilograms","Grams","Milligrams","Pounds","Ounces"],
+temperature:["Celsius","Fahrenheit","Kelvin"]
+};
+
+function fill(){
+from.innerHTML="";
+to.innerHTML="";
+units[type.value].forEach(u=>{
+el("option",{value:u,text:u},from);
+el("option",{value:u,text:u},to);
+});
+if(to.options.length>1)to.selectedIndex=1;
+}
+
+type.onchange=fill;
+fill();
+
+const result=message(p,"Converted value will appear here.");
+
+action(p,"Convert",()=>{
+if(value.value==="")return alert("Enter a value.");
+const n=Number(value.value),a=from.value,b=to.value;
+let answer=n;
+
+if(type.value==="length"){
+const factors={
+Meters:1,Kilometers:1000,Centimeters:.01,
+Millimeters:.001,Miles:1609.344,Feet:.3048,Inches:.0254
+};
+answer=n*factors[a]/factors[b];
+}else if(type.value==="weight"){
+const factors={
+Kilograms:1,Grams:.001,Milligrams:.000001,
+Pounds:.45359237,Ounces:.028349523125
+};
+answer=n*factors[a]/factors[b];
+}else{
+let c=n;
+if(a==="Fahrenheit")c=(n-32)*5/9;
+if(a==="Kelvin")c=n-273.15;
+answer=b==="Celsius"?c:b==="Fahrenheit"?c*9/5+32:c+273.15;
+}
+result.textContent=Number(answer.toPrecision(10))+" "+b;
+});
 }
 
 /* TEXT TOOLS */
 
 function buildWords(p){
-  const input=area(p,"Enter text");
-  const result=message(p,"Word count: 0");
-  input.oninput=()=>{
-    const text=input.value.trim();
-    const count=text?text.split(/\s+/).length:0;
-    result.textContent="Word count: "+count;
-  };
+const input=area(p,"Enter text");
+const result=message(p,"Word count: 0");
+input.oninput=()=>{
+const text=input.value.trim();
+const count=text?text.split(/\s+/).length:0;
+result.textContent="Word count: "+count;
+};
 }
 
 function buildCase(p){
-  const input=area(p,"Enter text");
-  const output=message(p,"Converted text will appear here.");
-  action(p,"UPPERCASE",()=>output.textContent=input.value.toUpperCase());
-  action(p,"lowercase",()=>output.textContent=input.value.toLowerCase());
-  action(p,"Title Case",()=>output.textContent=input.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()));
-  action(p,"Sentence case",()=>output.textContent=input.value
+const input=area(p,"Enter text");
+const output=message(p,"Converted text will appear here.");
+action(p,"UPPERCASE",()=>output.textContent=input.value.toUpperCase());
+action(p,"lowercase",()=>output.textContent=input.value.toLowerCase());
+action(p,"Title Case",()=>{
+output.textContent=input.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+});
+action(p,"Sentence case",()=>{
+output.textContent=input.value.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());
+});
+action(p,"Copy result",()=>copyText(output.textContent),true);
+}
+
+function buildCharacters(p){
+const input=area(p,"Enter text");
+const result=message(p,"Characters: 0\nCharacters without spaces: 0");
+input.oninput=()=>{
+result.textContent=
+"Characters (with spaces): "+input.value.length+
+"\nCharacters (without spaces): "+input.value.replace(/\s/g,"").length;
+};
+}
+
+function buildSpaces(p){
+const input=area(p,"Enter text");
+const output=message(p,"Cleaned text will appear here.");
+action(p,"Remove extra spaces",()=>{
+output.textContent=input.value.replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim();
+});
+action(p,"Copy result",()=>copyText(output.textContent),true);
+}
+
+function buildReverse(p){
+const input=area(p,"Enter text");
+const output=message(p,"Reversed text will appear here.");
+action(p,"Reverse text",()=>{
+output.textContent=Array.from(input.value).reverse().join("");
+});
+action(p,"Copy result",()=>copyText(output.textContent),true);
+}
+
+async function copyText(text){
+try{
+await navigator.clipboard.writeText(text);
+alert("Copied!");
+}catch(e){
+alert("Copy is unavailable in this browser. Select and copy the result manually.");
+}
+}
+</script>
+</body>
+</html>
