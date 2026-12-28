@@ -3,141 +3,68 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXORA TOOLS - Free Online Tools</title>
-<meta name="description" content="Free online PDF and image tools by NEXORA. Convert, compress, resize and manage files easily.">
-
+<meta name="description" content="Free PDF, image, calculator and text tools by NEXORA.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#f5f7fb;
-color:#172033;
-line-height:1.6;
-}
-header{
-background:#101827;color:white;
-padding:17px 7%;
-display:flex;justify-content:space-between;
-align-items:center;flex-wrap:wrap;
-}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033;line-height:1.6}
+header{background:#101827;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .logo{font-size:25px;font-weight:800;letter-spacing:2px}
 .logo span{color:#3985ff}
-nav a{
-color:#dce5f5;text-decoration:none;
-margin-left:20px;font-size:14px;
-}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:#dce5f5;text-decoration:none;font-size:13px}
 nav a:hover{color:#65a2ff}
-.hero{
-background:linear-gradient(135deg,#101827,#193b70);
-color:white;text-align:center;padding:75px 20px;
-}
+.hero{background:linear-gradient(135deg,#101827,#193b70);color:white;text-align:center;padding:75px 20px}
 .hero h1{font-size:clamp(34px,6vw,55px);line-height:1.2}
 .hero h1 span{color:#65a2ff}
 .hero p{color:#d0dced;margin-top:15px}
-.hero button{
-margin-top:25px;padding:13px 28px;
-border:0;border-radius:8px;
-background:#3985ff;color:white;
-font-weight:bold;cursor:pointer;font-size:15px;
-}
-.container{max-width:1100px;margin:auto;padding:45px 20px}
-.section-title{text-align:center;margin-bottom:28px}
+button{cursor:pointer}
+.hero button,.action{background:#2563eb;color:white;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;margin-top:12px}
+.hero button:hover,.action:hover{background:#174bb8}
+.container{max-width:1100px;margin:auto;padding:40px 20px}
+.section-title{text-align:center;margin:38px 0 24px}
 .section-title h2{font-size:29px}
-.section-title p{color:#718096;margin-top:5px}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:18px;
-}
-.card{
-background:white;padding:23px;
-border-radius:13px;border:1px solid #e5eaf2;
-box-shadow:0 4px 15px rgba(0,0,0,.04);
-}
+.section-title p{color:#718096;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card,.tool{background:white;border:1px solid #e5eaf2;border-radius:13px;padding:22px;box-shadow:0 4px 15px #00000008}
 .card .symbol{font-size:30px}
 .card h3{margin:8px 0 4px}
-.card p{font-size:14px;color:#718096}
-.tool-area{margin-top:45px}
-.tool{
-background:white;padding:25px;
-border-radius:13px;border:1px solid #e5eaf2;
-margin-bottom:20px;
-box-shadow:0 4px 15px rgba(0,0,0,.025);
-}
+.card p,.tool p{color:#718096;font-size:14px}
+.tool{margin-bottom:17px}
 .tool h3{margin-bottom:7px}
-.tool p{color:#718096;font-size:14px;margin-bottom:14px}
-textarea,input[type=number]{
-width:100%;padding:12px;
-border:1px solid #ccd5e2;border-radius:8px;
-font:15px Arial;margin:7px 0 12px;
+.tool p{margin-bottom:12px}
+textarea,input[type=text],input[type=number],select{
+width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:8px;margin:7px 0 12px;font:15px Arial;background:white
 }
-textarea{min-height:130px;resize:vertical}
-input[type=file]{
-width:100%;padding:12px;
-background:#f5f7fb;border:1px dashed #aab8ca;
-border-radius:8px;margin:10px 0 15px;
-}
+textarea{min-height:120px;resize:vertical}
+input[type=file]{width:100%;padding:12px;background:#f5f7fb;border:1px dashed #aab8ca;border-radius:8px;margin:10px 0 15px}
 input[type=range]{width:100%;margin:10px 0}
-label{font-size:14px;font-weight:600}
-.action{
-background:#2563eb;color:white;
-padding:11px 20px;border:0;
-border-radius:7px;font-weight:bold;
-cursor:pointer;margin-top:8px;
-}
-.action:hover{background:#174bb8}
-.action:disabled{opacity:.5;cursor:not-allowed}
+label{font-size:13px;font-weight:bold;display:block}
+.action:disabled{opacity:.5}
 .status{margin-top:12px;font-size:14px;color:#16804a}
-.downloads a{
-display:inline-block;margin:8px 8px 0 0;
-padding:9px 14px;background:#eaf1ff;
-color:#2055b5;text-decoration:none;
-border-radius:6px;font-size:13px;
-}
-.badge{
-display:inline-block;font-size:11px;
-padding:4px 9px;border-radius:20px;
-background:#fff1d9;color:#a76500;margin-top:10px;
-}
-.preview{
-max-width:100%;max-height:250px;
-margin-top:12px;border-radius:8px;
-}
-.privacy{
-background:#eaf2ff;padding:22px;
-border-radius:10px;margin-top:35px;
-text-align:center;color:#254d82;font-size:14px;
-}
-footer{
-background:#101827;color:#b8c4d5;
-text-align:center;padding:30px 15px;font-size:13px;
-}
+.result{background:#eaf2ff;padding:12px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere;color:#174b91;font-weight:bold}
+.downloads a{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;background:#eaf1ff;color:#2055b5;text-decoration:none;border-radius:6px;font-size:13px}
+.privacy{background:#eaf2ff;padding:22px;border-radius:10px;margin:35px 0;text-align:center;color:#254d82;font-size:14px}
+.badge{display:inline-block;font-size:11px;padding:4px 9px;border-radius:20px;background:#dff7e8;color:#14743c}
+footer{background:#101827;color:#b8c4d5;text-align:center;padding:30px 15px;font-size:13px}
 footer strong{color:white}
-@media(max-width:600px){
-header{padding:15px 5%}
-.logo{font-size:21px}
-nav{width:100%;margin-top:12px}
-nav a{margin:0 13px 0 0}
-.hero{padding:55px 17px}
-.container{padding:35px 15px}
-.tool{padding:19px}
-}
+@media(max-width:600px){header{padding:15px 5%}.logo{font-size:21px}nav{margin-top:12px;gap:12px}.hero{padding:55px 17px}.container{padding:25px 14px}.tool{padding:18px}}
 </style>
 </head>
-
 <body>
 
 <header>
 <div class="logo">NEXORA<span>.</span></div>
 <nav>
 <a href="#home">Home</a>
-<a href="#pdf">PDF Tools</a>
-<a href="#images">Image Tools</a>
+<a href="#pdf">PDF</a>
+<a href="#images">Images</a>
+<a href="#calculators">Calculators</a>
+<a href="#text">Text</a>
 <a href="#about">About</a>
 </nav>
 </header>
@@ -145,62 +72,47 @@ nav a{margin:0 13px 0 0}
 <section class="hero" id="home">
 <h1>Everything you need.<br><span>One place.</span></h1>
 <p>Free online tools to make your everyday work easier.</p>
-<button onclick="document.getElementById('pdf').scrollIntoView({behavior:'smooth'})">
-Explore Tools ↓
-</button>
+<button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore All Tools ↓</button>
 </section>
 
-<main class="container">
+<main class="container" id="tools">
 
 <div class="section-title">
-<h2>Explore Our Tools</h2>
-<p>Simple, useful and free online tools.</p>
+<h2>Explore NEXORA</h2>
+<p>17 useful tools. Four categories. One platform.</p>
 </div>
 
 <div class="grid">
-<div class="card">
-<div class="symbol">📄</div>
-<h3>PDF Tools</h3>
-<p>Convert text, images and PDF pages.</p>
-</div>
-<div class="card">
-<div class="symbol">🖼️</div>
-<h3>Image Tools</h3>
-<p>Convert, compress, resize and crop images.</p>
-</div>
-<div class="card">
-<div class="symbol">🧮</div>
-<h3>Calculators</h3>
-<p>Useful calculators coming soon.</p>
-<span class="badge">COMING SOON</span>
-</div>
-<div class="card">
-<div class="symbol">✏️</div>
-<h3>Text Tools</h3>
-<p>Useful text utilities coming soon.</p>
-<span class="badge">COMING SOON</span>
-</div>
+<a class="card" href="#pdf" style="text-decoration:none;color:inherit">
+<div class="symbol">📄</div><h3>PDF Tools</h3><p>Convert and manage PDF files.</p><span class="badge">3 TOOLS</span>
+</a>
+<a class="card" href="#images" style="text-decoration:none;color:inherit">
+<div class="symbol">🖼️</div><h3>Image Tools</h3><p>Convert and edit images.</p><span class="badge">5 TOOLS</span>
+</a>
+<a class="card" href="#calculators" style="text-decoration:none;color:inherit">
+<div class="symbol">🧮</div><h3>Calculators</h3><p>Calculate and convert values.</p><span class="badge">4 TOOLS</span>
+</a>
+<a class="card" href="#text" style="text-decoration:none;color:inherit">
+<div class="symbol">✏️</div><h3>Text Tools</h3><p>Transform and analyse text.</p><span class="badge">5 TOOLS</span>
+</a>
 </div>
 
 <!-- PDF TOOLS -->
 
-<div class="tool-area" id="pdf">
-<div class="section-title">
-<h2>PDF Tools</h2>
-<p>Free PDF utilities. No account required.</p>
-</div>
+<section id="pdf">
+<div class="section-title"><h2>📄 PDF Tools</h2><p>Three useful PDF utilities.</p></div>
 
 <div class="tool">
 <h3>1. Text to PDF</h3>
-<p>Write or paste text and convert it into a PDF document.</p>
-<textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+<p>Convert your written text into a PDF.</p>
+<textarea id="textInput" placeholder="Type or paste your text..."></textarea>
 <button class="action" onclick="textToPDF()">Download PDF</button>
 <p class="status" id="textStatus"></p>
 </div>
 
 <div class="tool">
 <h3>2. Image to PDF</h3>
-<p>Select multiple images and combine them into one PDF.</p>
+<p>Combine multiple images into one PDF.</p>
 <input type="file" id="imageInput" accept="image/*" multiple>
 <button class="action" onclick="imageToPDF()">Convert to PDF</button>
 <p class="status" id="imageStatus"></p>
@@ -208,41 +120,38 @@ Explore Tools ↓
 
 <div class="tool">
 <h3>3. PDF to PNG</h3>
-<p>Convert each page of a PDF into a separate PNG image.</p>
-<input type="file" id="pdfInput" accept="application/pdf,.pdf">
+<p>Convert every PDF page into an individual PNG.</p>
+<input type="file" id="pdfInput" accept=".pdf,application/pdf">
 <button class="action" id="pdfButton" onclick="pdfToPNG()">Convert PDF to PNG</button>
 <p class="status" id="pdfStatus"></p>
 <div class="downloads" id="downloads"></div>
 </div>
-</div>
+</section>
 
 <!-- IMAGE TOOLS -->
 
-<div class="tool-area" id="images">
-<div class="section-title">
-<h2>Image Tools</h2>
-<p>Everything you need to work with images.</p>
-</div>
+<section id="images">
+<div class="section-title"><h2>🖼️ Image Tools</h2><p>Five tools for your images.</p></div>
 
 <div class="tool">
 <h3>4. Image to JPG</h3>
-<p>Convert PNG, WEBP and other browser-supported images to JPG.</p>
+<p>Convert an image to JPG format.</p>
 <input type="file" id="jpgInput" accept="image/*">
 <button class="action" onclick="convertImage('jpg')">Convert to JPG</button>
 </div>
 
 <div class="tool">
 <h3>5. Image to PNG</h3>
-<p>Convert images into PNG format.</p>
+<p>Convert an image to PNG format.</p>
 <input type="file" id="pngInput" accept="image/*">
 <button class="action" onclick="convertImage('png')">Convert to PNG</button>
 </div>
 
 <div class="tool">
 <h3>6. Image Compressor</h3>
-<p>Reduce image file size by adjusting quality and dimensions.</p>
+<p>Reduce image file size by adjusting quality.</p>
 <input type="file" id="compressInput" accept="image/*">
-<label for="quality">Image quality</label>
+<label>Image quality</label>
 <input type="range" id="quality" min="10" max="100" value="65">
 <p id="qualityValue">65%</p>
 <button class="action" onclick="compressImage()">Compress Image</button>
@@ -250,37 +159,147 @@ Explore Tools ↓
 
 <div class="tool">
 <h3>7. Image Resizer</h3>
-<p>Change the width and height of your image.</p>
+<p>Change your image dimensions.</p>
 <input type="file" id="resizeInput" accept="image/*">
-<label for="resizeWidth">Width (pixels)</label>
-<input type="number" id="resizeWidth" min="1" max="10000" placeholder="Enter width">
-<label for="resizeHeight">Height (pixels)</label>
-<input type="number" id="resizeHeight" min="1" max="10000" placeholder="Enter height">
+<label>Width (pixels)</label>
+<input type="number" id="resizeWidth" min="1" max="10000" placeholder="Width">
+<label>Height (pixels)</label>
+<input type="number" id="resizeHeight" min="1" max="10000" placeholder="Height">
 <button class="action" onclick="resizeImage()">Resize Image</button>
 </div>
 
 <div class="tool">
 <h3>8. Image Cropper</h3>
-<p>Crop an image by entering the crop area in pixels.</p>
+<p>Crop an image using pixel coordinates.</p>
 <input type="file" id="cropInput" accept="image/*">
-<label for="cropX">X position</label>
-<input type="number" id="cropX" min="0" value="0">
-<label for="cropY">Y position</label>
-<input type="number" id="cropY" min="0" value="0">
-<label for="cropW">Crop width</label>
-<input type="number" id="cropW" min="1" value="500">
-<label for="cropH">Crop height</label>
-<input type="number" id="cropH" min="1" value="500">
+<label>X position</label><input type="number" id="cropX" min="0" value="0">
+<label>Y position</label><input type="number" id="cropY" min="0" value="0">
+<label>Crop width</label><input type="number" id="cropW" min="1" value="500">
+<label>Crop height</label><input type="number" id="cropH" min="1" value="500">
 <button class="action" onclick="cropImage()">Crop Image</button>
 </div>
-
 <p class="status" id="imageToolStatus"></p>
-<div id="imagePreview"></div>
+</section>
+
+<!-- CALCULATORS -->
+
+<section id="calculators">
+<div class="section-title"><h2>🧮 Calculators</h2><p>Four everyday calculation tools.</p></div>
+
+<div class="tool">
+<h3>9. Basic Calculator</h3>
+<p>Perform addition, subtraction, multiplication and division.</p>
+<input type="number" id="calcA" placeholder="First number" step="any">
+<select id="calcOp">
+<option value="+">Addition (+)</option>
+<option value="-">Subtraction (-)</option>
+<option value="*">Multiplication (×)</option>
+<option value="/">Division (÷)</option>
+</select>
+<input type="number" id="calcB" placeholder="Second number" step="any">
+<button class="action" onclick="basicCalc()">Calculate</button>
+<div class="result" id="calcResult">Result will appear here.</div>
 </div>
 
+<div class="tool">
+<h3>10. Percentage Calculator</h3>
+<p>Calculate what percentage one number is of another.</p>
+<input type="number" id="percentPart" placeholder="Enter the number">
+<input type="number" id="percentTotal" placeholder="Enter total">
+<button class="action" onclick="percentageCalc()">Calculate Percentage</button>
+<div class="result" id="percentResult">Result will appear here.</div>
+</div>
+
+<div class="tool">
+<h3>11. Discount Calculator</h3>
+<p>Calculate the final price after a discount.</p>
+<input type="number" id="price" min="0" placeholder="Original price">
+<input type="number" id="discount" min="0" max="100" placeholder="Discount percentage">
+<button class="action" onclick="discountCalc()">Calculate Discount</button>
+<div class="result" id="discountResult">Result will appear here.</div>
+</div>
+
+<div class="tool">
+<h3>12. Unit Converter</h3>
+<p>Convert length, weight and temperature.</p>
+<select id="unitCategory" onchange="updateUnits()">
+<option value="length">Length</option>
+<option value="weight">Weight</option>
+<option value="temperature">Temperature</option>
+</select>
+<input type="number" id="unitValue" placeholder="Enter value" step="any">
+<div class="grid">
+<div>
+<label>From</label>
+<select id="unitFrom"></select>
+</div>
+<div>
+<label>To</label>
+<select id="unitTo"></select>
+</div>
+</div>
+<button class="action" onclick="convertUnits()">Convert</button>
+<div class="result" id="unitResult">Result will appear here.</div>
+</div>
+</section>
+
+<!-- TEXT TOOLS -->
+
+<section id="text">
+<div class="section-title"><h2>✏️ Text Tools</h2><p>Five simple text utilities.</p></div>
+
+<div class="tool">
+<h3>13. Word Counter</h3>
+<p>Count words, characters and sentences.</p>
+<textarea id="wordInput" placeholder="Enter or paste your text..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0 | Sentences: 0</div>
+</div>
+
+<div class="tool">
+<h3>14. Case Converter</h3>
+<p>Change the case of your text.</p>
+<textarea id="caseInput" placeholder="Enter your text..."></textarea>
+<select id="caseType">
+<option value="upper">UPPERCASE</option>
+<option value="lower">lowercase</option>
+<option value="title">Title Case</option>
+<option value="sentence">Sentence case</option>
+</select>
+<button class="action" onclick="caseConvert()">Convert Case</button>
+<textarea id="caseOutput" placeholder="Converted text..." readonly></textarea>
+<button class="action" onclick="copyText('caseOutput')">Copy Text</button>
+</div>
+
+<div class="tool">
+<h3>15. Character Counter</h3>
+<p>Count characters with and without spaces.</p>
+<textarea id="charInput" placeholder="Type your text..." oninput="countChars()"></textarea>
+<div class="result" id="charResult">Characters: 0 | Without spaces: 0</div>
+</div>
+
+<div class="tool">
+<h3>16. Remove Extra Spaces</h3>
+<p>Remove unnecessary spaces from your text.</p>
+<textarea id="spaceInput" placeholder="Paste your text..."></textarea>
+<button class="action" onclick="removeSpaces()">Clean Text</button>
+<textarea id="spaceOutput" placeholder="Cleaned text..." readonly></textarea>
+<button class="action" onclick="copyText('spaceOutput')">Copy Text</button>
+</div>
+
+<div class="tool">
+<h3>17. Text Reverser</h3>
+<p>Reverse the order of characters in your text.</p>
+<textarea id="reverseInput" placeholder="Enter text..."></textarea>
+<button class="action" onclick="reverseText()">Reverse Text</button>
+<textarea id="reverseOutput" placeholder="Reversed text..." readonly></textarea>
+<button class="action" onclick="copyText('reverseOutput')">Copy Text</button>
+</div>
+</section>
+
 <div class="privacy" id="about">
-<strong>🔒 Your privacy matters.</strong>
-<p>Your files are processed directly in your browser. They are not uploaded to NEXORA servers.</p>
+<strong>🔒 Your Privacy Matters</strong>
+<p>Your files are processed directly in your browser. They are not uploaded to NEXORA servers. Avoid entering sensitive information into tools on shared devices.</p>
+<p>Some features require an internet connection to load their supporting libraries.</p>
 </div>
 
 </main>
@@ -292,145 +311,9 @@ Explore Tools ↓
 </footer>
 
 <script>
-
 const {jsPDF}=window.jspdf;
-
 pdfjsLib.GlobalWorkerOptions.workerSrc=
 "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-// PDF TOOL 1: TEXT TO PDF
-
-function textToPDF(){
-const text=document.getElementById("textInput").value.trim();
-const status=document.getElementById("textStatus");
-
-if(!text){
-status.textContent="Please enter some text first.";
-return;
-}
-
-const pdf=new jsPDF();
-const lines=pdf.splitTextToSize(text,180);
-let y=20;
-
-lines.forEach(line=>{
-if(y>275){
-pdf.addPage();
-y=20;
-}
-pdf.text(line,15,y);
-y+=8;
-});
-
-pdf.save("NEXORA-Text.pdf");
-status.textContent="Your PDF is ready!";
-}
-
-// PDF TOOL 2: IMAGE TO PDF
-
-async function imageToPDF(){
-const files=document.getElementById("imageInput").files;
-const status=document.getElementById("imageStatus");
-
-if(!files.length){
-status.textContent="Please select images first.";
-return;
-}
-
-try{
-const pdf=new jsPDF("p","mm","a4");
-
-for(let i=0;i<files.length;i++){
-const img=await loadImage(files[i]);
-
-if(i>0)pdf.addPage();
-
-const pageW=210,pageH=297;
-const ratio=Math.min((pageW-20)/img.naturalWidth,(pageH-20)/img.naturalHeight);
-const w=img.naturalWidth*ratio;
-const h=img.naturalHeight*ratio;
-
-const canvas=document.createElement("canvas");
-canvas.width=img.naturalWidth;
-canvas.height=img.naturalHeight;
-canvas.getContext("2d").drawImage(img,0,0);
-
-const data=canvas.toDataURL("image/jpeg",0.92);
-pdf.addImage(data,"JPEG",(pageW-w)/2,(pageH-h)/2,w,h);
-}
-
-pdf.save("NEXORA-Images.pdf");
-status.textContent="Your PDF is ready!";
-
-}catch(error){
-status.textContent="Unable to convert images.";
-console.error(error);
-}
-}
-
-// PDF TOOL 3: PDF TO PNG
-
-async function pdfToPNG(){
-const file=document.getElementById("pdfInput").files[0];
-const status=document.getElementById("pdfStatus");
-const downloads=document.getElementById("downloads");
-const button=document.getElementById("pdfButton");
-
-downloads.innerHTML="";
-
-if(!file){
-status.textContent="Please select a PDF.";
-return;
-}
-
-try{
-button.disabled=true;
-status.textContent="Processing PDF...";
-
-const pdf=await pdfjsLib.getDocument({
-data:new Uint8Array(await file.arrayBuffer())
-}).promise;
-
-for(let i=1;i<=pdf.numPages;i++){
-status.textContent="Converting page "+i+" of "+pdf.numPages+"...";
-
-const page=await pdf.getPage(i);
-const viewport=page.getViewport({scale:2});
-const canvas=document.createElement("canvas");
-
-canvas.width=viewport.width;
-canvas.height=viewport.height;
-
-await page.render({
-canvasContext:canvas.getContext("2d"),
-viewport:viewport
-}).promise;
-
-const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-
-if(!blob)throw new Error("PNG creation failed");
-
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-
-link.href=url;
-link.download="NEXORA-Page-"+i+".png";
-link.textContent="Download Page "+i+" PNG";
-downloads.appendChild(link);
-
-canvas.width=0;
-canvas.height=0;
-}
-
-status.textContent="Complete! "+pdf.numPages+" page(s) converted.";
-
-}catch(error){
-status.textContent="Could not read this PDF. Please try another.";
-console.error(error);
-}finally{
-button.disabled=false;
-}
-}
 
 // COMMON IMAGE LOADER
 
@@ -438,88 +321,118 @@ function loadImage(file){
 return new Promise((resolve,reject)=>{
 const url=URL.createObjectURL(file);
 const img=new Image();
-
-img.onload=()=>{
-URL.revokeObjectURL(url);
-resolve(img);
-};
-
-img.onerror=()=>{
-URL.revokeObjectURL(url);
-reject(new Error("Unable to load image"));
-};
-
+img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Image loading failed"))};
 img.src=url;
 });
-}
 
-// IMAGE DOWNLOAD
-
-function downloadCanvas(canvas,format,name,quality){
-canvas.toBlob(blob=>{
-if(!blob){
-showImageStatus("Unable to create image.");
-return;
-}
-
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-
-link.href=url;
-link.download=name;
-link.click();
-
-setTimeout(()=>URL.revokeObjectURL(url),2000);
-
-showImageStatus("Your image is ready! Download completed.");
-},format,quality);
 }
 
 function showImageStatus(message){
 document.getElementById("imageToolStatus").textContent=message;
 }
 
-// IMAGE TOOL 4 AND 5: FORMAT CONVERTER
+function downloadCanvas(canvas,format,name,quality){
+canvas.toBlob(blob=>{
+if(!blob){showImageStatus("Unable to create image.");return}
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;link.download=name;link.click();
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+showImageStatus("Your image is ready!");
+},format,quality);
+}
+
+// PDF 1: TEXT TO PDF
+
+function textToPDF(){
+const text=document.getElementById("textInput").value.trim();
+const status=document.getElementById("textStatus");
+if(!text){status.textContent="Please enter text.";return}
+const pdf=new jsPDF();
+const lines=pdf.splitTextToSize(text,180);
+let y=20;
+lines.forEach(line=>{
+if(y>275){pdf.addPage();y=20}
+pdf.text(line,15,y);y+=8;
+});
+pdf.save("NEXORA-Text.pdf");
+status.textContent="PDF downloaded!";
+}
+
+// PDF 2: IMAGE TO PDF
+
+async function imageToPDF(){
+const files=document.getElementById("imageInput").files;
+const status=document.getElementById("imageStatus");
+if(!files.length){status.textContent="Select images first.";return}
+try{
+const pdf=new jsPDF("p","mm","a4");
+for(let i=0;i<files.length;i++){
+const img=await loadImage(files[i]);
+if(i>0)pdf.addPage();
+const ratio=Math.min(190/img.naturalWidth,277/img.naturalHeight);
+const w=img.naturalWidth*ratio,h=img.naturalHeight*ratio;
+const canvas=document.createElement("canvas");
+canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+canvas.getContext("2d").drawImage(img,0,0);
+pdf.addImage(canvas.toDataURL("image/jpeg",.92),"JPEG",(210-w)/2,(297-h)/2,w,h);
+}
+pdf.save("NEXORA-Images.pdf");
+status.textContent="PDF downloaded!";
+}catch(e){status.textContent="Image conversion failed.";console.error(e)}
+}
+
+// PDF 3: PDF TO PNG
+
+async function pdfToPNG(){
+const file=document.getElementById("pdfInput").files[0];
+const status=document.getElementById("pdfStatus");
+const downloads=document.getElementById("downloads");
+const button=document.getElementById("pdfButton");
+downloads.innerHTML="";
+if(!file){status.textContent="Select a PDF first.";return}
+try{
+button.disabled=true;
+const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+for(let i=1;i<=pdf.numPages;i++){
+status.textContent="Converting page "+i+" of "+pdf.numPages;
+const page=await pdf.getPage(i);
+const viewport=page.getViewport({scale:2});
+const canvas=document.createElement("canvas");
+canvas.width=viewport.width;canvas.height=viewport.height;
+await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+if(!blob)throw new Error("PNG creation failed");
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;link.download="NEXORA-Page-"+i+".png";
+link.textContent="Download Page "+i;
+downloads.appendChild(link);
+canvas.width=0;canvas.height=0;
+}
+status.textContent="All pages converted!";
+}catch(e){status.textContent="PDF conversion failed.";console.error(e)}
+finally{button.disabled=false}
+}
+
+// IMAGE 4 AND 5: JPG AND PNG
 
 async function convertImage(format){
 try{
-const id=format==="jpg"?"jpgInput":"pngInput";
-const file=document.getElementById(id).files[0];
-
-if(!file){
-showImageStatus("Please select an image.");
-return;
-}
-
+const file=document.getElementById(format==="jpg"?"jpgInput":"pngInput").files[0];
+if(!file){showImageStatus("Select an image first.");return}
 const img=await loadImage(file);
 const canvas=document.createElement("canvas");
-
-canvas.width=img.naturalWidth;
-canvas.height=img.naturalHeight;
-
+canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
 const ctx=canvas.getContext("2d");
-
-if(format==="jpg"){
-ctx.fillStyle="#FFFFFF";
-ctx.fillRect(0,0,canvas.width,canvas.height);
-}
-
+if(format==="jpg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)}
 ctx.drawImage(img,0,0);
-
-downloadCanvas(
-canvas,
-format==="jpg"?"image/jpeg":"image/png",
-"NEXORA-Image."+format,
-0.92
-);
-
-}catch(error){
-showImageStatus("Image conversion failed.");
-console.error(error);
-}
+downloadCanvas(canvas,format==="jpg"?"image/jpeg":"image/png","NEXORA."+format,.92);
+}catch(e){showImageStatus("Conversion failed.")}
 }
 
-// IMAGE TOOL 6: COMPRESSOR
+// IMAGE 6: COMPRESSOR
 
 document.getElementById("quality").addEventListener("input",function(){
 document.getElementById("qualityValue").textContent=this.value+"%";
@@ -528,109 +441,77 @@ document.getElementById("qualityValue").textContent=this.value+"%";
 async function compressImage(){
 try{
 const file=document.getElementById("compressInput").files[0];
-
-if(!file){
-showImageStatus("Please select an image.");
-return;
-}
-
+if(!file){showImageStatus("Select an image first.");return}
 const img=await loadImage(file);
 const canvas=document.createElement("canvas");
-
-canvas.width=img.naturalWidth;
-canvas.height=img.naturalHeight;
-
+canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
 canvas.getContext("2d").drawImage(img,0,0);
-
 const quality=Number(document.getElementById("quality").value)/100;
-
-downloadCanvas(
-canvas,"image/jpeg","NEXORA-Compressed.jpg",quality
-);
-
-}catch(error){
-showImageStatus("Compression failed.");
-console.error(error);
-}
+downloadCanvas(canvas,"image/jpeg","NEXORA-Compressed.jpg",quality);
+}catch(e){showImageStatus("Compression failed.")}
 }
 
-// IMAGE TOOL 7: RESIZER
+// IMAGE 7: RESIZER
 
 async function resizeImage(){
 try{
 const file=document.getElementById("resizeInput").files[0];
-const width=Number(document.getElementById("resizeWidth").value);
-const height=Number(document.getElementById("resizeHeight").value);
-
-if(!file){
-showImageStatus("Please select an image.");
-return;
+const w=Number(document.getElementById("resizeWidth").value);
+const h=Number(document.getElementById("resizeHeight").value);
+if(!file){showImageStatus("Select an image first.");return}
+if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>10000||h>10000){
+showImageStatus("Enter valid dimensions.");return
 }
-
-if(!Number.isInteger(width)||!Number.isInteger(height)||
-width<1||height<1||width>10000||height>10000){
-showImageStatus("Enter valid dimensions between 1 and 10000.");
-return;
-}
-
 const img=await loadImage(file);
 const canvas=document.createElement("canvas");
-
-canvas.width=width;
-canvas.height=height;
-
-canvas.getContext("2d").drawImage(img,0,0,width,height);
-
+canvas.width=w;canvas.height=h;
+canvas.getContext("2d").drawImage(img,0,0,w,h);
 downloadCanvas(canvas,"image/png","NEXORA-Resized.png");
-
-}catch(error){
-showImageStatus("Resizing failed.");
-console.error(error);
-}
+}catch(e){showImageStatus("Resizing failed.")}
 }
 
-// IMAGE TOOL 8: CROPPER
+// IMAGE 8: CROPPER
 
 async function cropImage(){
 try{
 const file=document.getElementById("cropInput").files[0];
-
-if(!file){
-showImageStatus("Please select an image.");
-return;
-}
-
+if(!file){showImageStatus("Select an image first.");return}
 const img=await loadImage(file);
-
 const x=Number(document.getElementById("cropX").value);
 const y=Number(document.getElementById("cropY").value);
-const width=Number(document.getElementById("cropW").value);
-const height=Number(document.getElementById("cropH").value);
-
-if(![x,y,width,height].every(Number.isInteger)||
-x<0||y<0||width<1||height<1||
-x+width>img.naturalWidth||y+height>img.naturalHeight){
-showImageStatus("Invalid crop area. Check your image dimensions.");
-return;
+const w=Number(document.getElementById("cropW").value);
+const h=Number(document.getElementById("cropH").value);
+if(![x,y,w,h].every(Number.isInteger)||x<0||y<0||w<1||h<1||x+w>img.naturalWidth||y+h>img.naturalHeight){
+showImageStatus("Invalid crop area. Check image dimensions.");return
 }
-
 const canvas=document.createElement("canvas");
-
-canvas.width=width;
-canvas.height=height;
-
-canvas.getContext("2d").drawImage(
-img,x,y,width,height,0,0,width,height
-);
-
+canvas.width=w;canvas.height=h;
+canvas.getContext("2d").drawImage(img,x,y,w,h,0,0,w,h);
 downloadCanvas(canvas,"image/png","NEXORA-Cropped.png");
-
-}catch(error){
-showImageStatus("Cropping failed.");
-console.error(error);
-}
+}catch(e){showImageStatus("Cropping failed.")}
 }
 
-</script>
-</body>
-</html>
+// CALCULATOR 9: BASIC CALCULATOR
+
+function basicCalc(){
+const a=Number(document.getElementById("calcA").value);
+const b=Number(document.getElementById("calcB").value);
+const op=document.getElementById("calcOp").value;
+if(document.getElementById("calcA").value===""||document.getElementById("calcB").value===""){
+document.getElementById("calcResult").textContent="Enter both numbers.";return
+}
+if(op==="/"&&b===0){document.getElementById("calcResult").textContent="Cannot divide by zero.";return}
+let result;
+if(op==="+")result=a+b;
+if(op==="-")result=a-b;
+if(op==="*")result=a*b;
+if(op==="/")result=a/b;
+document.getElementById("calcResult").textContent="Result: "+result;
+}
+
+// CALCULATOR 10: PERCENTAGE
+
+function percentageCalc(){
+const a=Number(document.getElementById("percentPart").value);
+const b=Number(document.getElementById("percentTotal").value);
+if(document.getElementById("percentPart").value===""||document
