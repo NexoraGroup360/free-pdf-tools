@@ -2,94 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free PDF Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Free Online Tools</title>
+<meta name="description" content="Free online PDF tools. Convert text and images to PDF and PDF pages to PNG. Simple, free and private.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#20263a}
-header{background:#263b80;color:white;padding:28px 18px;text-align:center}
-header h1{margin:0 0 9px;font-size:28px}
-header p{margin:0;color:#dce4ff}
-main{max-width:760px;margin:25px auto;padding:0 15px}
-.card{background:white;border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #17234a12}
-h2{font-size:19px;margin:0 0 15px}
-textarea,input{width:100%;padding:12px;border:1px solid #ccd2df;border-radius:9px;font:inherit;margin:8px 0}
-textarea{min-height:125px;resize:vertical}
-button{background:#3156bd;color:white;border:0;border-radius:9px;padding:13px 17px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
-button:hover{background:#203f99}
-.note{font-size:13px;color:#687087;line-height:1.5}
-#status{padding:10px;color:#263b80;overflow-wrap:anywhere}
-.download{display:inline-block;margin:8px 8px 0 0;color:#244ba9}
-footer{text-align:center;color:#778096;padding:20px;font-size:13px}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17243a}
+header{background:#101c32;color:white;padding:25px 18px;text-align:center}
+.logo{font-size:30px;font-weight:800;letter-spacing:3px;color:#70c7ff}
+header p{color:#c4d3e7;margin-bottom:0}
+main{max-width:850px;margin:30px auto;padding:0 16px}
+h2{text-align:center}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border:1px solid #e1e8f1;border-radius:15px;padding:22px;box-shadow:0 4px 15px #14243a0b}
+.card h3{margin-top:0;color:#1765bd}
+.card p{color:#627087;font-size:14px;line-height:1.5}
+button{background:#176bd1;color:white;border:0;border-radius:9px;padding:12px 17px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+input,textarea{width:100%;padding:12px;margin:10px 0;border:1px solid #ccd6e4;border-radius:8px;background:white}
+textarea{min-height:150px;resize:vertical}
+.panel{display:none;background:white;border:1px solid #dce5f0;border-radius:15px;padding:22px;margin-top:22px}
+.panel.active{display:block}
+.back{background:#e8eff8;color:#234}
+.status{font-size:14px;color:#1765bd;margin-top:12px;word-break:break-word}
+footer{text-align:center;padding:30px;color:#718096;font-size:13px}
+.note{font-size:13px;color:#68768a;line-height:1.5}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Free PDF Tools</h1>
+<div class="logo">NEXORA</div>
+<h1>All Your Tools. One Place.</h1>
 <p>Simple. Free. Private.</p>
 </header>
+
 <main>
+<h2>Free PDF Tools</h2>
+<p style="text-align:center;color:#68768a">
+Useful PDF tools, available right in your browser.
+</p>
 
-<section class="card">
+<div class="tools" id="home">
+<div class="card">
+<h3>📝 Text to PDF</h3>
+<p>Convert your written text into a downloadable PDF document.</p>
+<button onclick="openTool('text')">Open Tool</button>
+</div>
+
+<div class="card">
+<h3>🖼️ Image to PDF</h3>
+<p>Combine your images into one PDF document.</p>
+<button onclick="openTool('image')">Open Tool</button>
+</div>
+
+<div class="card">
+<h3>📄 PDF to PNG</h3>
+<p>Convert each page of a PDF into a PNG image.</p>
+<button onclick="openTool('png')">Open Tool</button>
+</div>
+</div>
+
+<section class="panel" id="text">
+<button class="back" onclick="goHome()">← Back</button>
 <h2>Text to PDF</h2>
-<textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
-<button onclick="textToPdf()">Convert to PDF</button>
+<p>Enter your text below.</p>
+<textarea id="textInput" placeholder="Write or paste your text here..."></textarea>
+<button onclick="makeTextPDF()">Download PDF</button>
+<p class="status" id="textStatus"></p>
 </section>
 
-<section class="card">
+<section class="panel" id="image">
+<button class="back" onclick="goHome()">← Back</button>
 <h2>Image to PDF</h2>
-<p class="note">Choose one or more images.</p>
-<input id="imageInput" type="file" accept="image/*" multiple>
-<button onclick="imagesToPdf()">Convert images to PDF</button>
+<p>Select one or more images.</p>
+<input type="file" id="imageInput" accept="image/*" multiple>
+<button onclick="makeImagePDF()">Convert to PDF</button>
+<p class="status" id="imageStatus"></p>
 </section>
 
-<section class="card">
+<section class="panel" id="png">
+<button class="back" onclick="goHome()">← Back</button>
 <h2>PDF to PNG</h2>
-<p class="note">Choose a PDF to convert its pages into images.</p>
-<input id="pdfInput" type="file" accept="application/pdf,.pdf">
-<button onclick="pdfToImages()">Convert PDF to PNG</button>
+<p>Select a PDF file to convert its pages into images.</p>
+<input type="file" id="pdfInput" accept="application/pdf">
+<button onclick="makePNG()">Convert to PNG</button>
+<p class="status" id="pngStatus"></p>
 <div id="downloads"></div>
 </section>
 
-<div id="status" role="status" aria-live="polite"></div>
-<p class="note">Your files are processed in your browser. They are not uploaded to our server.</p>
+<p class="note" style="text-align:center;margin-top:25px">
+Your files are processed in your browser. They are not uploaded to a server.
+<br>PDF to PNG limit: 30 MB and 50 pages.
+</p>
 </main>
-<footer>Made with care - Free PDF Tools</footer>
+
+<footer>
+© 2026 NEXORA. All rights reserved.
+<br>Innovation Without Limits.
+</footer>
 
 <script>
-function message(t){
-document.getElementById("status").textContent=t;
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+function openTool(id){
+document.getElementById("home").style.display="none";
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
 
-function textToPdf(){
-if(!window.jspdf){message("PDF library not loaded. Check internet.");return;}
+function goHome(){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.getElementById("home").style.display="grid";
+}
+
+function makeTextPDF(){
 const text=document.getElementById("textInput").value.trim();
-if(!text){message("Please enter some text.");return;}
+const status=document.getElementById("textStatus");
+if(!text){status.textContent="Please enter some text first.";return;}
 try{
-const doc=new window.jspdf.jsPDF();
-const lines=doc.splitTextToSize(text,175);
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+const lines=pdf.splitTextToSize(text,180);
 let y=20;
 lines.forEach(line=>{
-if(y>275){doc.addPage();y=20;}
-doc.text(line,17,y);
+if(y>280){pdf.addPage();y=20;}
+pdf.text(line,15,y);
 y+=7;
 });
-doc.save("my-document.pdf");
-message("PDF created successfully!");
-}catch(e){message("Could not create PDF.");}
+pdf.save("nexora-document.pdf");
+status.textContent="Your PDF is ready!";
+}catch(e){status.textContent="Something went wrong. Please try again.";}
 }
 
-async function imagesToPdf(){
-if(!window.jspdf){message("PDF library not loaded.");return;}
-const files=[...document.getElementById("imageInput").files];
-if(!files.length){message("Please select images.");return;}
-message("Creating PDF...");
+async function makeImagePDF(){
+const files=document.getElementById("imageInput").files;
+const status=document.getElementById("imageStatus");
+if(!files.length){status.textContent="Please select images first.";return;}
+status.textContent="Creating your PDF...";
 try{
-const doc=new window.jspdf.jsPDF();
-let added=0;
-for(const file of files){
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+for(let i=0;i<files.length;i++){
+const file=files[i];
+if(!file.type.startsWith("image/"))continue;
 const data=await new Promise((resolve,reject)=>{
 const reader=new FileReader();
 reader.onload=()=>resolve(reader.result);
@@ -102,52 +161,48 @@ image.onload=()=>resolve(image);
 image.onerror=reject;
 image.src=data;
 });
-if(added>0)doc.addPage();
-const pw=doc.internal.pageSize.getWidth()-20;
-const ph=doc.internal.pageSize.getHeight()-20;
-const scale=Math.min(pw/img.width,ph/img.height);
-const w=img.width*scale;
-const h=img.height*scale;
-const type=file.type==="image/png"?"PNG":"JPEG";
-doc.addImage(data,type,(doc.internal.pageSize.getWidth()-w)/2,(doc.internal.pageSize.getHeight()-h)/2,w,h);
-added++;
+if(i>0)pdf.addPage();
+const pageW=210,pageH=297,margin=10;
+const ratio=Math.min((pageW-2*margin)/img.width,(pageH-2*margin)/img.height);
+const w=img.width*ratio,h=img.height*ratio;
+pdf.addImage(data,"JPEG",(pageW-w)/2,(pageH-h)/2,w,h);
 }
-doc.save("my-images.pdf");
-message("Image PDF created!");
-}catch(e){message("Image conversion failed. Try smaller images.");}
+pdf.save("nexora-images.pdf");
+status.textContent="Your PDF is ready!";
+}catch(e){status.textContent="Could not convert these images. Please try again.";}
 }
 
-async function pdfToImages(){
-if(!window.pdfjsLib){message("PDF reader not loaded.");return;}
+async function makePNG(){
 const file=document.getElementById("pdfInput").files[0];
-const area=document.getElementById("downloads");
-area.innerHTML="";
-if(!file){message("Please select a PDF.");return;}
-if(file.size>30*1024*1024){message("Choose a PDF smaller than 30 MB.");return;}
-message("Converting PDF...");
+const status=document.getElementById("pngStatus");
+const downloads=document.getElementById("downloads");
+downloads.innerHTML="";
+if(!file){status.textContent="Please select a PDF first.";return;}
+if(file.size>30*1024*1024){status.textContent="File is too large. Maximum size is 30 MB.";return;}
+status.textContent="Converting pages...";
 try{
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
-if(pdf.numPages>50){message("Maximum 50 pages per conversion.");return;}
-for(let n=1;n<=pdf.numPages;n++){
-message("Converting page "+n+" of "+pdf.numPages);
-const page=await pdf.getPage(n);
+const data=await file.arrayBuffer();
+const pdf=await pdfjsLib.getDocument({data}).promise;
+if(pdf.numPages>50){status.textContent="Maximum limit is 50 pages.";return;}
+for(let i=1;i<=pdf.numPages;i++){
+const page=await pdf.getPage(i);
 const viewport=page.getViewport({scale:1.5});
 const canvas=document.createElement("canvas");
-const ctx=canvas.getContext("2d");
+const context=canvas.getContext("2d");
 canvas.width=viewport.width;
 canvas.height=viewport.height;
-await page.render({canvasContext:ctx,viewport}).promise;
+await page.render({canvasContext:context,viewport}).promise;
 const link=document.createElement("a");
 link.href=canvas.toDataURL("image/png");
-link.download="page-"+n+".png";
-link.className="download";
-link.textContent="Download page "+n+" (PNG)";
-area.appendChild(link);
-area.appendChild(document.createElement("br"));
+link.download="nexora-page-"+i+".png";
+link.textContent="Download page "+i+" (PNG)";
+link.style.display="block";
+link.style.margin="12px 0";
+link.style.color="#176bd1";
+downloads.appendChild(link);
 }
-message("Done! Download your pages below.");
-}catch(e){message("Could not read this PDF.");}
+status.textContent=pdf.numPages+" page(s) converted successfully!";
+}catch(e){status.textContent="Could not read this PDF. Please try another file.";}
 }
 </script>
 </body>
